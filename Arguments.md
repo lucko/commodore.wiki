@@ -2,9 +2,8 @@
 > This Wiki Page is still **Work in Progress** and misses a lot of the features provided by Commodore and the Brigadier library.  
 > If you want to help, feel free to add missing information or correct wrong ones.
 
-Commodore allows you to define different Types for the arguments that change how command and argument suggestions are displayed and handled.
-
-Depending on whether you use the `.commodore` file format or the `LiteralArgumentBuilder` to create `LiteralCommandNode<?>`s will the syntax look different.
+Commodore allows you to define arguments for the tab-completion.  
+Depending on how the commodore-file looks like or what options you use in the `LiteralArgumentBuilder` will the defined arguments either show up in the tab completion or not.
 
 ## General format
 The `.commodore` and `LiteralArgumentBuilder` offer both a specific syntax that should be followed.

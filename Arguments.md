@@ -75,11 +75,15 @@ LiteralCommandNode<?> command = LiteralArgumentBuilder.literal("teleport")
         .build();
 ```
 
-The String option accepts three different types:
-- `single_word` / `StringArgumentType.word()` accepts a single word.
-- `quotable_phrase` / `StringArgumentType.string()` accepts either a single word or multiple enclosed in `'` or `"`.
-- `greedy_phrase` / `StringArgumentType.greedyString()` accepts any amount of words and can therefore only be used as last option.
+#### String Options
+The String type is the only one where the option needs to be defined.
 
+- `single_word` / `StringArgumentType.word()` allows a single word to be set.
+- `quotable_phrase` / `StringArgumentType.string()` allows either a single word or multiple ones enclosed in `'` or `"`.
+- `greedy_phrase` / `StringArgumentType.greedyString()` allows any amount of words.  
+  **This option can only be used in the very last argument, since it takes an infinite amount of words.**
+
+----
 ### Integer
 Any text provided would be treated as an Integer number.
 
@@ -88,8 +92,8 @@ Any text provided would be treated as an Integer number.
 number {
   number brigadier:integer;
   random {
-    min brigadier:integer min:1 { // TODO: Find out if Commodore file has Min number option
-      max brigadier:integer max:100; // TODO: Find out if Commodore file has Max number option
+    min brigadier:integer 1 {
+      max brigadier:integer 1 100;
     }
   }
 }
@@ -101,13 +105,133 @@ LiteralCommandNode<?> command = LiteralArgumentBuilder.literal("number")
         .then(RequiredArgumentBuilder.argument("number", IntegerArgumentType.integer())
         .then(LiteralArgumentBuilder.literal("random")
             .then(RequiredArgumentBuilder.argument("min", IntegerArgumentType.integer(1))
-                .then(RequiredArgumentBuilder.argument("max", IntegerArgumentType.integer(Integer.MIN_VALUE, 100)))
+                .then(RequiredArgumentBuilder.argument("max", IntegerArgumentType.integer(1, 100)))
             )
         )
         .build();
 ```
 
-The Integer option accepts two different options:
-- `IntegerArgumentType.integer(<min>)` defines the minimal number required for this argument.
-- `IntegerArgumentType.integer(<min>, <max>)` defines the minimal and maximal numbers allowed for this argument.  
-  If you want to only set the max value of the integer can you use `Integer.MIN_VALUE` for the minimal value. You can't just set the max value alone.
+#### Integer Options
+- `<min>` / `IntegerArgumentType.integer(<min>)` defines the lowest number allowed for this argument.
+- `<min> <max>` / `IntegerArgumentType.integer(<min>, <max>)` defines the lowest and highest numbers allowed for this argument. 
+  You cannot set the max number alone. You can however use `Integer.MIN_VALUE` for the code option to set it to the lowest number possible by Java.
+
+----
+### Long
+The long option is similar to [`Integer`](#integer) but accepts much higher (or lower) numbers.
+
+**`.commodore` file example:**  
+```
+number {
+  number brigadier:long;
+  random {
+    min brigadier:long 1 {
+      max brigadier:long 1 100;
+    }
+  }
+}
+```
+
+**Code example:**  
+```java
+LiteralCommandNode<?> command = LiteralArgumentBuilder.literal("number")
+        .then(RequiredArgumentBuilder.argument("number", LongArgumentType.longArg())
+        .then(LiteralArgumentBuilder.literal("random")
+            .then(RequiredArgumentBuilder.argument("min", LongArgumentType.longArg(1L))
+                .then(RequiredArgumentBuilder.argument("max", LongArgumentType.longArg(1L, 100L)))
+            )
+        )
+        .build();
+```
+
+#### Long Options
+- `<min>` / `IntegerArgumentType.integer(<min>)` defines the lowest number allowed for this argument.
+- `<min> <max>` / `IntegerArgumentType.integer(<min>, <max>)` defines the lowest and highest numbers allowed for this argument. 
+  You cannot set the max number alone. You can however use `Long.MIN_VALUE` for the code option to set it to the lowest number possible by Java.
+
+----
+### Float
+The float option allows to accept numbers with decimals in them.
+
+**`.commodore` file example:**  
+```
+number {
+  number brigadier:float;
+  random {
+    min brigadier:float 0.1 {
+      max brigadier:float 0.1 100.0;
+    }
+  }
+}
+```
+
+**Code example:**  
+```java
+LiteralCommandNode<?> command = LiteralArgumentBuilder.literal("number")
+        .then(RequiredArgumentBuilder.argument("number", FloatArgumentType.floatArg())
+        .then(LiteralArgumentBuilder.literal("random")
+            .then(RequiredArgumentBuilder.argument("min", FloatArgumentType.floatArg(0.1f))
+                .then(RequiredArgumentBuilder.argument("max", FloatArgumentType.floatArg(0.1f, 100.0f)))
+            )
+        )
+        .build();
+```
+
+#### Float Options
+- `<min>` / `FloatArgumentType.floatArg(<min>)` defines the lowest number allowed for this argument.
+- `<min> <max>` / `FloatArgumentType.floatArg(<min>, <max>)` defines the lowest and highest numbers allowed for this argument. 
+  You cannot set the max number alone. You can however use `Float.MIN_VALUE` for the code option to set it to the lowest number possible by Java.
+
+----
+### Double
+The double option is similar to [`float`](#float) but accepts much higher (or lower) values.
+
+**`.commodore` file example:**  
+```
+number {
+  number brigadier:double;
+  random {
+    min brigadier:double 0.1 {
+      max brigadier:dounle 0.1 100.0;
+    }
+  }
+}
+```
+
+**Code example:**  
+```java
+LiteralCommandNode<?> command = LiteralArgumentBuilder.literal("number")
+        .then(RequiredArgumentBuilder.argument("number", DoubleArgumentType.doubleArg())
+        .then(LiteralArgumentBuilder.literal("random")
+            .then(RequiredArgumentBuilder.argument("min", DoubleArgumentType.doubleArg(0.1))
+                .then(RequiredArgumentBuilder.argument("max", DoubleArgumentType.doubleArg(0.0, 100.0)))
+            )
+        )
+        .build();
+```
+
+#### Float Options
+- `<min>` / `DoubleArgumentType.doubleArg(<min>)` defines the lowest number allowed for this argument.
+- `<min> <max>` / `DoubleArgumentType.doubleArg(<min>, <max>)` defines the lowest and highest numbers allowed for this argument. 
+  You cannot set the max number alone. You can however use `Double.MIN_VALUE` for the code option to set it to the lowest number possible by Java.
+
+----
+### Boolean
+The boolean type option allows to only accept `true` or `false` as valid options.
+
+**`.commodore` file example:**  
+```
+fly {
+  enable brigadier:bool;
+}
+```
+
+**Code example:**  
+```java
+LiteralCommandNode<?> command = LiteralArgumentBuilder.literal("fly")
+        .then(RequiredArgumentBuilder.argument("enable", BoolArgumentType.bool())
+        .build();
+```
+
+#### Boolean Options
+This is the only Type that does not have any options, as the values can only be `true` or `false`.

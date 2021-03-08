@@ -45,8 +45,17 @@ LiteralCommandNode<?> command = LiteralArgumentBuilder.literal("<command>")
         .build();
 ```
 
+The first option has to be `LiteralArgumentBuilder.literal(String)` as it defines the command name similar to the `.commodore` file format.  
+After that can you use `then(ArgumentBuilder<S, ?>)` to chain additional arguments to the CommandNode before using `build()` to actually build it.
+
+Each `then` is handled on the same level unless you add a `then` after either `LiteralArgumentBuilder.literal(String)` or `RequiredArgumentBuilder.argument(String, ArgumentType<?>)` which may look like this:  
+```java
+LiteralArgumentBuilder.literal("argument")
+    .then(RequiredArgumentBuilder.argument("string", StringArgumentType.greedyString())
+```
+
 ### Limitations
-There are certain limitations when using the Commodore Library, which mostly come from the Brigadier library:
+There are certain limitations when using the Commodore Library, which mostly comes from the Brigadier library:
 
 - You can only have one `<argument>` per level. It is not possible to define multiple arguments on the same level. Once you set an argument can only extra `<literals>` be defined and used.
 

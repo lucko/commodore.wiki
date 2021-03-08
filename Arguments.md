@@ -29,6 +29,7 @@ Any arguments afterwards can be either a `<literal>` String or `<argument>` Stri
   This means that whatever you set for this String would be selectable from the tab-completion menu. Adding any options to it turns it into an `<argument>`.
 - `<argument>`s are placeholder text used for where you would insert custom input. They are set by adding any `brigadier:` option to the String itself.
 
+----
 ### Code
 You use the `LiteralArgumentBuilder` from the Brigadier Library to set the different arguments.  
 The same structure from the [`.commodore` file example](#commodore-file) would look like this in Java:  
@@ -53,6 +54,8 @@ Each `then` is handled on the same level unless you add a `then` after either `L
 LiteralArgumentBuilder.literal("argument")
     .then(RequiredArgumentBuilder.argument("string", StringArgumentType.greedyString())
 ```
+
+In the above example would you first get `argument` as a selectable option before you can define any type of String as the argument after it.
 
 ### Limitations
 There are certain limitations when using the Commodore Library, which mostly comes from the Brigadier library:

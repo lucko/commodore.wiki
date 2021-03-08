@@ -223,7 +223,7 @@ LiteralCommandNode<?> command = LiteralArgumentBuilder.literal("number")
 #### Float Options
 - `<min>` / `FloatArgumentType.floatArg(<min>)` defines the lowest number allowed for this argument.
 - `<min> <max>` / `FloatArgumentType.floatArg(<min>, <max>)` defines the lowest and highest numbers allowed for this argument. 
-  You cannot set the max number alone. You can however use `Float.MIN_VALUE` for the code option to set it to the lowest number possible by Java.
+  You cannot set the max number alone. You can however use `Float.NEGATIVE_INFINITY` for the code option to set it to the lowest number possible by Java.
 
 ----
 ### Double
@@ -256,7 +256,7 @@ LiteralCommandNode<?> command = LiteralArgumentBuilder.literal("number")
 #### Float Options
 - `<min>` / `DoubleArgumentType.doubleArg(<min>)` defines the lowest number allowed for this argument.
 - `<min> <max>` / `DoubleArgumentType.doubleArg(<min>, <max>)` defines the lowest and highest numbers allowed for this argument. 
-  You cannot set the max number alone. You can however use `Double.MIN_VALUE` for the code option to set it to the lowest number possible by Java.
+  You cannot set the max number alone. You can however use `Double.NEGATIVE_INFINITY` for the code option to set it to the lowest number possible by Java.
 
 ----
 ### Boolean

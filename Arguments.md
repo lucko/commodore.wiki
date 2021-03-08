@@ -62,9 +62,44 @@ There are certain limitations when using the Commodore Library, which mostly com
 
 - You can only have one `<argument>` per level. It is not possible to define multiple arguments on the same level. Once you set an argument can only extra `<literals>` be defined and used.
 
+  Example: This `.commodore` format is valid:  
+  ```
+  time {
+    set {
+      day;
+      noon;
+      night;
+      midnight;
+      time brigadier:integer;
+    }
+    add {
+      time brigadier:integer;
+    }
+  }
+  ```
+  while this one is not:  
+  ```
+  time {
+    set {
+      day;
+      noon;
+      night;
+      midnight;
+      time brigadier:integer;
+      moretime brigadier:integer;
+    }
+    add {
+      time brigadier:integer;
+    }
+  }
+  ```
+
 ## Argument Types
-Brigadier offers different `ArgumentType`s to use for the arguments.  
+Brigadier offers different Types of Arguments to use which Commodore supports.  
 This allows you to define what type of input is acceptable for the specific argument.
+
+The most basic one is the `ArgumentType<?>` which all other Types extend and that can be used to create your own Type if needed.  
+It, however, cannot be used directly in the `RequiredArgumentBuilder` methods.
 
 ### String
 Any text provided would be treated as a String.

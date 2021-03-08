@@ -101,8 +101,8 @@ number {
 LiteralCommandNode<?> command = LiteralArgumentBuilder.literal("number")
         .then(RequiredArgumentBuilder.argument("number", IntegerArgumentType.integer())
         .then(LiteralArgumentBuilder.literal("random")
-            .then(RequiredArgumentBuilder.argument("number", IntegerArgumentType.integer(1))
-                .then(RequiredArgumentBuilder.argument("number", IntegerArgumentType.integer(1, 100)))
+            .then(RequiredArgumentBuilder.argument("min", IntegerArgumentType.integer(1))
+                .then(RequiredArgumentBuilder.argument("max", IntegerArgumentType.integer(Integer.MIN_VALUE, 100)))
             )
         )
         .build();
